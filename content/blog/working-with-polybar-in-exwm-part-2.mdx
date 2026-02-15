@@ -1,13 +1,13 @@
 ---
 title: "Working with Polybar in EXWM - Part 2"
 date: "2022-07-15"
-excerpt: "This is part 2 of 2 of my post(s) about working with Polybar in EXWM, the Emacs X Window Manager. If you havent yet, go to part 1 and have a read. Today we're going over how to add workspace indicators to Polybar."
+excerpt: "This is part 2 of 2 of my post(s) about working with Polybar in EXWM, the Emacs X Window Manager. If you haven't yet, go to part 1 and have a read. Today we're going over how to add workspace indicators to Polybar."
 tags: ["emacs", "polybar", "configurations"]
 ---
 
 
 
-Welcome back. This is part 2 of 2 of my post(s) about working with Polybar in EXWM, the Emacs X Window Manager. If you havent yet, [go to part 1](/blog/working-with-polybar-in-exwm) and have a read.
+Welcome back. This is part 2 of 2 of my post(s) about working with Polybar in EXWM, the Emacs X Window Manager. If you haven&rsquo;t yet, [go to part 1](/blog/working-with-polybar-in-exwm) and have a read.
 
 Today we&rsquo;re going over how to add workspace indicators to Polybar.
 
@@ -15,11 +15,11 @@ Today we&rsquo;re going over how to add workspace indicators to Polybar.
 
 ### The Problem
 
-At present, EXWM does not play nice with the default `xworkspaces` Polybar module. I think this may have something to do with the fact that we&rsquo;re rendering these workspaces within Emacs itself and not in separate X workspaces. (Someone with better understanding, please correct me!). Instead we utilized Polybar IPC functionality to hook into the EXWM workspace change hook and update the index of the workspace via Elisp. Below is my solution for this.
+At present, EXWM does not play nice with the default `xworkspaces` Polybar module. I think this may have something to do with the fact that we&rsquo;re rendering these workspaces within Emacs itself and not in separate X workspaces. (Someone with better understanding, please correct me!). Instead, we utilize Polybar IPC functionality to hook into the EXWM workspace change hook and update the index of the workspace via Elisp. Below is my solution for this.
 
 ### My Solution
 
-First lets open our Polybar configuration. This file may be at `~/.config/polybar/config.ini` for you, but I tend to keep my EXWM-specific configuration in `~/.doom.d/exwm/polybar.config.ini`
+First, let&rsquo;s open our Polybar configuration. This file may be at `~/.config/polybar/config.ini` for you, but I tend to keep my EXWM-specific configuration in `~/.doom.d/exwm/polybar.config.ini`
 
 ```ini
 [module/exwm-ws-indicator]
@@ -31,7 +31,7 @@ First lets open our Polybar configuration. This file may be at `~/.config/polyba
   format-margin = 1
 ```
 
-Then add the module to the `modules-*`  section of your choice. Here I&rsquo;m chosing to place it in the center of the bar. Also, very important, make sure you&rsquo;re using the appropriate font for your icon set. I&rsquo;m using `Iosevka Nerd Font`.
+Then add the module to the `modules-*`  section of your choice. Here I&rsquo;m choosing to place it in the center of the bar. Also, very important, make sure you&rsquo;re using the appropriate font for your icon set. I&rsquo;m using `Iosevka Nerd Font`.
 
 ```ini
 ...
@@ -40,7 +40,7 @@ modules-center = exwm-ws-indicator
 ...
 ```
 
-As you can see in the above configuration, we&rsquo;ll need to define the `bp-polybar-ws-indicator` function, but first, lets make sure Emacs and Polybar can communicate via IPC, or Inter-process Communication. Credit to David Wilson of [System Crafters](http://systemcrafters.net) for this function, which can be used for general IPC between Polybar and Emacs. See his video on crafting the &ldquo;Perfect Panel&rdquo; [here](https://www.youtube.com/watch?v=usCfMstCZ7E)
+As you can see in the above configuration, we&rsquo;ll need to define the `bp-polybar-ws-indicator` function, but first, let&rsquo;s make sure Emacs and Polybar can communicate via IPC, or Inter-process Communication. Credit to David Wilson of [System Crafters](http://systemcrafters.net) for this function, which can be used for general IPC between Polybar and Emacs. See his video on crafting the &ldquo;Perfect Panel&rdquo; [here](https://www.youtube.com/watch?v=usCfMstCZ7E)
 
 ```elisp
     (defun bp/send-polybar-hook (module-name hook-index)
@@ -48,7 +48,7 @@ As you can see in the above configuration, we&rsquo;ll need to define the `bp-po
       (start-process-shell-command "polybar-msg" nil (format "polybar-msg hook %s %s" module-name hook-index)))
 ```
 
-Next, we define our hook-wrapping function, which specifies Polybar which module we&rsquo;re hooking into and passes the intial value.
+Next, we define our hook-wrapping function, which specifies Polybar which module we&rsquo;re hooking into and passes the initial value.
 
 ```elisp
     (defun bp/send-polybar-exwm-ws-indicator ()
@@ -74,7 +74,7 @@ Now, we&rsquo;ll send Polybar the text we want it to display for our indicator m
          (9 "○  ○  ○  ○  ○  ○  ○  ○  ○  ● ")))
 ``` 
 
-I&rsquo;ve chosen to use the empty circle icons as the workspaces, with the filled icon indicating the current workspace. The icons are easily swapped. If your using a [Nerd Font](https://nerdfonts.com) variant, and I highly recommend that you do, you can check out their [cheatsheet](https://www.nerdfonts.com/cheat-sheet) for more icons.
+I&rsquo;ve chosen to use the empty circle icons as the workspaces, with the filled icon indicating the current workspace. The icons are easily swapped. If you&rsquo;re using a [Nerd Font](https://nerdfonts.com) variant, and I highly recommend that you do, you can check out their [cheatsheet](https://www.nerdfonts.com/cheat-sheet) for more icons.
 
 Finally, we add a hook to respond to workspace switch events, which in turn calls our hook method and updates the icons in the panel.
 ```elisp

@@ -1,7 +1,7 @@
 ---
-title: "Building a Modern Portfolio with TanStack Start"
+title: "Building a Neobrutalist Portfolio with TanStack Start"
 date: "2026-02-14"
-excerpt: "A deep dive into building a performant, type-safe portfolio and blog using TanStack Start, Tailwind CSS v4, and glassmorphic design."
+excerpt: "A deep dive into building a performant, type-safe portfolio and blog using TanStack Start, Tailwind CSS v4, Everforest colors, and neobrutalist design."
 tags: ["TanStack", "React", "TypeScript", "Tailwind CSS"]
 ---
 
@@ -16,19 +16,66 @@ When I set out to rebuild my personal site, I wanted a framework that gave me fu
 - Vite-powered dev experience
 - First-class SSR support
 
-## The Glassmorphic Design System
+## The Neobrutalist Design System
 
-Glassmorphism creates depth through translucent surfaces with backdrop blur. The key CSS properties:
+Neobrutalism embraces bold, raw aesthetics — thick borders, offset shadows, no rounded corners, and strong contrasting colors. Paired with the **Everforest** color palette, you get something that feels deliberately unpolished but still warm and readable.
+
+The core CSS utilities powering the look:
 
 ```css
-.glass {
-  backdrop-filter: blur(15px);
-  background: rgba(255, 255, 255, 0.15);
-  border: 1px solid rgba(255, 255, 255, 0.2);
+@utility brutal-card {
+  border: 3px solid var(--color-ef-fg-strong);
+  box-shadow: 4px 4px 0px var(--color-ef-fg-strong);
+  padding: 1.5rem;
+}
+
+@utility brutal-shadow-green {
+  box-shadow: 4px 4px 0px var(--color-ef-green);
 }
 ```
 
-Combined with Tailwind CSS v4's custom utilities, this becomes a reusable design token across the entire site.
+Cards get a satisfying "press" effect on hover — the shadow compresses as the element translates into it:
+
+```css
+hover:translate-x-[2px] hover:translate-y-[2px]
+hover:shadow-[2px_2px_0px_var(--color-ef-fg-strong)]
+```
+
+## Everforest Palette
+
+Everforest is a green-toned color scheme originally designed for code editors. I pulled both the light and dark variants into Tailwind CSS v4 theme tokens:
+
+```css
+@theme {
+  /* Everforest Light */
+  --color-ef-bg: #fdf6e3;
+  --color-ef-green: #8da101;
+  --color-ef-orange: #f57d26;
+  --color-ef-aqua: #35a77c;
+  --color-ef-blue: #3a94c5;
+  --color-ef-purple: #df69ba;
+
+  /* Everforest Dark */
+  --color-efd-bg: #2b3339;
+  --color-efd-green: #a7c080;
+  --color-efd-orange: #e69875;
+  --color-efd-aqua: #83c092;
+  --color-efd-blue: #7fbbb3;
+  --color-efd-purple: #d699b6;
+}
+```
+
+The dark mode defaults to on — nobody needs to be blinded. A blocking `&lt;cript&gt;` in `&lt;head&gt;` reads localStorage before the first paint to prevent any flash of the wrong theme.
+
+## Victor Mono and Cursive Italics
+
+The entire site uses **Victor Mono**, a monospace font with a distinctive feature: its italic variant renders as a *cursive* script. This gives subheadings and accent text a handwritten quality that contrasts nicely with the rigid neobrutalist boxes.
+
+```css
+h2, h3, h4 {
+  font-style: italic; /* triggers Victor Mono's cursive glyphs */
+}
+```
 
 ## Blog System Architecture
 
@@ -36,7 +83,7 @@ Instead of reaching for a CMS, I went with a simple file-based approach:
 
 - MDX files in a `content/blog/` directory
 - `gray-matter` for frontmatter parsing
-- `shiki` for syntax highlighting
+- `shiki` for syntax highlighting with **Everforest themes** built in
 - Server functions to load and render posts at request time
 
 ```typescript
@@ -49,6 +96,8 @@ export function getAllPosts(): BlogPost[] {
     .sort((a, b) => new Date(b.date).getTime() - new Date(a.date).getTime())
 }
 ```
+
+Shiki's dual-theme support means a single render produces both light and dark syntax colors via CSS variables — no double-rendering needed.
 
 ## What's Next
 

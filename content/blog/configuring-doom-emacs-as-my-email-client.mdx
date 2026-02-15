@@ -5,20 +5,11 @@ excerpt: "This past weekend I spent some time configuring Doom Emacs to be my em
 tags: ["emacs", "mu4e", "configurations"]
 ---
 
-# Table of Contents
-
-1.  [For the uninitiated](#org237a379)
-2.  [Emacs, batteries included.](#org756250e)
-3.  [On with it already.](#orgf82a3ff)
-4.  [Wrapping Up](#orgf4d710e)
-
 This past weekend I spent some time configuring Doom Emacs to be my email client. It took a lot of trial and error on my part, but I finally have a working configuration. Why did I do this? I&rsquo;ve been bitten by the Emacs bug, and the fever has taken over.
 
 In this post, I&rsquo;d like to go over my final-for-now configuration and talk through some of the headaches I encountered along the way.
 
-<a id="org237a379"></a>
-
-# For the uninitiated
+### For the uninitiated
 
 Emacs can do everything. What may have once been a Lisp interpreter meant to interpret small programs for repetitive action within a text editor grew over its 40+ year live span to include integration with just about every computing need you think of.
 
@@ -26,17 +17,13 @@ Recently I&rsquo;ve been using it for everything from project management, contro
 
 It&rsquo;s appeal to me isn&rsquo;t that it can Do Everything, but rather it&rsquo;s consistency across all these applications. Being able to configure customized workflows across all my computing use-cases in the same approach has been a game-changer.
 
-<a id="org756250e"></a>
-
-# Emacs, batteries included.
+### Emacs, batteries included.
 
 Out of the box, Emacs is very capable, but it&rsquo;d quite a time investment both learning and configuring. I started my journey with, and am still daily-driving a pre-configured &ldquo;framework-for-lack-of-a-betterword&rdquo; called [Doom Emacs](https://github.com/hlissner/doom-emacs). It gives newcomers and the time-restrained a running head start by provided a curated experience of pre-configured packages.
 
 Even with the running head start, I found setting up email to be less than easy. The Doom documentation, while great in some respects is very lacking in this area. It&rsquo;s been a bit of a pain point in my acclimation to the Emacs environment; it&rsquo;s quite fragmented and since it&rsquo;s old, quite a bit of my Googling (Duck-Duck-Going?) showed me learning resources that were **close** to my specific requirement, but nothing 100% in the hand-holding territory.
 
-<a id="orgf82a3ff"></a>
-
-# On with it already.
+### On with it already.
 
 With enough preamble, I&rsquo;ll now walk you through the setup and configuration process for using `mbsync`, `mu` and `mu4e` with multiple Gmail SMTP/IMAP accounts, as were my requirements. It seems to me Gmail presented more challenges than configuring other providers as Gmail presents SMTP in a slightly different way than most.
 
@@ -48,16 +35,21 @@ Grab yourself a copy of `mbsync` and `mu`. These are for syncing our mailboxes a
 
 For Debian / Ubuntu flavors
 
+```sh
     sudo apt install mbsync
     sudo apt install mu
+```
 
 For Arch / Manjarp flavors
 
+```sh
     sudo pacman install mbsync
     sudo pacman install mu
+```
 
 Now it&rsquo;s time to configure `mbsync`. Create a file called `.mbsyncrc` and place it in your $HOME directory. I&rsquo;ll include the content of my `.mbsyncrc` below. Make sure to replace every instance of the email address / account nicknames, which your own.
 
+```sh
     # ACCOUNT INFORMATION
 
     Create Both
@@ -77,7 +69,7 @@ Now it&rsquo;s time to configure `mbsync`. Create a file called `.mbsyncrc` and 
     IMAPStore account1@gmail-remote
     Account youraddress@gmail
 
-    MaildirStore youraddress@gmail-local                  #
+    MaildirStore youraddress@gmail-local                  
     Path ~/Mail/youraddress@gmail/
     Inbox ~/Mail/youraddress@gmail/INBOX
 
@@ -102,7 +94,6 @@ Now it&rsquo;s time to configure `mbsync`. Create a file called `.mbsyncrc` and 
     Far :youraddress@gmail-remote:"[Gmail]/Drafts"
     Near :youraddress@gmail-local:"[Gmail].Drafts"
 
-
     Group youraddress@gmail
     Channel youraddress@gmail-inbox
     Channel youraddress@gmail-trash
@@ -112,105 +103,113 @@ Now it&rsquo;s time to configure `mbsync`. Create a file called `.mbsyncrc` and 
 
     ############################################
     #...
-
+```
 For brevity, I&rsquo;ve only included one account above, but the provided config should work for any many accounts as you need so long as you give them unique names, replace the content with your own addresses, etc.
 
 Next you&rsquo;ll need to create a directory for your mailboxes to live.
 
+```sh
     mkdir -p ~/Mail/youraddress@gmail
+```
 
 If you&rsquo;ve had your account for 10+ years like I&rsquo;ve had, this may take a while. Keep in mind, this will pull in every email you ever sent or received. Mine was 5 gigs. If this is an issue, you may consider omitted the &ldquo;Sent Mail&rdquo; and &ldquo;All Mail&rdquo; folders, although I&rsquo;m not sure if or how that would ultimately affect the functionality we&rsquo;re going after here.
 
 One more thing you&rsquo;ll need to do within the setting of Gmail it&rsquo;s self in be sure IMAP is enabled for your account as shown below
 
-![img](https://bryanparontodotcom.s3.amazonaws.com/gmail-settings-imap.png)
+<img src="https://bryanparontodotcom.s3.amazonaws.com/gmail-settings-imap.png"/><br/>
 
 Now it&rsquo;s time to fetch our mailboxes. Run the following command:
 
+```sh
     mbsync --all
+```
 
 Now go make some coffee as this might take several minutes. Once your emails have finished downloading, run the following command:
 
+```sh
     mu init --maildir ~/Mail --my-address address1@gmail.com --my-address addressN@gmail.com # for each email address youre adding.
+```
 
 Now tell `mu` to index your mailboxes with:
-\#+being<sub>src</sub> shell
-mu index
-\#+end<sub>src</sub>
+
+```sh
+    mu index
+```
 
 Now that we have the ground work finished, we can finally (!) start to configure `mu4e`, out Emacs email client.
 
-    (require 'mu4e)
+```lisp
+(require 'mu4e)
 
-    ;; list of your email adresses:
-    (setq mu4e-personal-addresses '("address1@gmail.com"
-                                    "address2@gmail.com"))
+;; list of your email adresses:
+ setq mu4e-personal-addresses 
+     '("address1@gmail.com"
+       "address2@gmail.com"))
 
-    (setq mu4e-contexts
-          `(,(make-mu4e-context
-              :name "Gmail" ;; Give it a unique name. I recommend they start with a different letter than the second one.
-              :enter-func (lambda () (mu4e-message "Entering gmail context"))
-              :leave-func (lambda () (mu4e-message "Leaving gmail context"))
-              :match-func (lambda (msg)
-                            (when msg
-                              (string= (mu4e-message-field msg :maildir) "/address1@gmail")))
-              :vars '((user-mail-address . "address1@gmail.com")
-                      (user-full-name . "Your Name Here")
-                      (mu4e-drafts-folder . "/address1@gmail/[Gmail].Drafts")
-                      (mu4e-refile-folder . "/address1@gmail/[Gmail].All Mail")
-                      (mu4e-sent-folder . "/address1@gmail/[Gmail].Sent Mail")
-                      (mu4e-trash-folder . "/address1@gmail/[Gmail].Trash")
-                      ;; SMTP configuration
-                      (starttls-use-gnutls . t)
-                      (smtpmail-starttls-credentials . '(("smtp.gmail.com" 587 nil nil)))
-                      (smtpmail-smtp-user . "address1@gmail.com")
-                      (smtpmail-auth-credentials .
-                                                 '(("smtp.gmail.com" 587 "address1@gmail.com" nil)))
-                      (smtpmail-default-smtp-server . "smtp.gmail.com")
-                      (smtpmail-smtp-server . "smtp.gmail.com")
-                      (smtpmail-smtp-service . 587)))
-            ,(make-mu4e-context
-              :name "Business Address" ;; Or any other name you like.
-              :enter-func (lambda () (mu4e-message "Entering cablecar context"))
-              :leave-func (lambda () (mu4e-message "Leaving cablecar context"))
+(setq mu4e-contexts
+    `(,(make-mu4e-context
+        :name "Gmail" ;; Give it a unique name. I recommend they start with a different letter than the second one.
+        :enter-func (lambda () (mu4e-message "Entering gmail context"))
+        :leave-func (lambda () (mu4e-message "Leaving gmail context"))
+        :match-func (lambda (msg)
+                    (when msg
+                        (string= (mu4e-message-field msg :maildir) "/address1@gmail")))
+        :vars '((user-mail-address . "address1@gmail.com")
+                (user-full-name . "Your Name Here")
+                (mu4e-drafts-folder . "/address1@gmail/[Gmail].Drafts")
+                (mu4e-refile-folder . "/address1@gmail/[Gmail].All Mail")
+                (mu4e-sent-folder . "/address1@gmail/[Gmail].Sent Mail")
+                (mu4e-trash-folder . "/address1@gmail/[Gmail].Trash")
+                ;; SMTP configuration
+                (starttls-use-gnutls . t)
+                (smtpmail-starttls-credentials . '(("smtp.gmail.com" 587 nil nil)))
+                (smtpmail-smtp-user . "address1@gmail.com")
+                (smtpmail-auth-credentials .
+                                            '(("smtp.gmail.com" 587 "address1@gmail.com" nil)))
+                (smtpmail-default-smtp-server . "smtp.gmail.com")
+                (smtpmail-smtp-server . "smtp.gmail.com")
+                (smtpmail-smtp-service . 587)))
+    ,(make-mu4e-context
+        :name "Business Address" ;; Or any other name you like.
+        :enter-func (lambda () (mu4e-message "Entering cablecar context"))
+        :leave-func (lambda () (mu4e-message "Leaving cablecar context"))
 
-              :match-func (lambda (msg)
-                            (when msg
-                              (string= (mu4e-message-field msg :maildir) "/address2@gmail")))
-              :vars '((user-mail-address . "address2@gmail.com")
-                      (user-full-name . "Your Name Here")
-                      (mu4e-drafts-folder . "/address2@gmail/[Gmail].Drafts")
-                      (mu4e-refile-folder . "/address2@gmail/[Gmail].All Mail")
-                      (mu4e-sent-folder . "/address2@gmail/[Gmail].Sent Mail")
-                      (mu4e-trash-folder . "/address2@gmail/[Gmail].Trash")
-                      ;; SMTP configuration
-                      (starttls-use-gnutls . t)
-                      (smtpmail-starttls-credentials . '(("smtp.gmail.com" 587 nil nil)))
-                      (smtpmail-smtp-user . "address2@gmail.com")
-                      (smtpmail-auth-credentials .
-                                                 '(("smtp.gmail.com" 587 "address2@gmail.com" nil)))
-                      (smtpmail-default-smtp-server . "smtp.gmail.com")
-                      (smtpmail-smtp-server . "smtp.gmail.com")
-                      (smtpmail-smtp-service . 587)))
-            ))
+        :match-func (lambda (msg)
+                    (when msg
+                        (string= (mu4e-message-field msg :maildir) "/address2@gmail")))
+        :vars '((user-mail-address . "address2@gmail.com")
+                (user-full-name . "Your Name Here")
+                (mu4e-drafts-folder . "/address2@gmail/[Gmail].Drafts")
+                (mu4e-refile-folder . "/address2@gmail/[Gmail].All Mail")
+                (mu4e-sent-folder . "/address2@gmail/[Gmail].Sent Mail")
+                (mu4e-trash-folder . "/address2@gmail/[Gmail].Trash")
+                ;; SMTP configuration
+                (starttls-use-gnutls . t)
+                (smtpmail-starttls-credentials . '(("smtp.gmail.com" 587 nil nil)))
+                (smtpmail-smtp-user . "address2@gmail.com")
+                (smtpmail-auth-credentials .
+                                            '(("smtp.gmail.com" 587 "address2@gmail.com" nil)))
+                (smtpmail-default-smtp-server . "smtp.gmail.com")
+                (smtpmail-smtp-server . "smtp.gmail.com")
+                (smtpmail-smtp-service . 587)))))
 
-    (setq mu4e-maildir-shortcuts  '((:maildir "/address2@gmail/INBOX"               :key ?i)
-                                    (:maildir "/address2@gmail/[Gmail].Sent Mail"   :key ?s)
-                                    (:maildir "/address2@gmail/[Gmail].Drafts"      :key ?d)
-                                    (:maildir "/address2@gmail/[Gmail].Trash"       :key ?t)
-                                    (:maildir "/address2@gmail/[Gmail].All Mail"    :key ?a)
-                                    (:maildir "/address1@gmail/INBOX"               :key ?I)
-                                    (:maildir "/address1@gmail/[Gmail].Sent Mail"   :key ?S)
-                                    (:maildir "/address1@gmail/[Gmail].Drafts"      :key ?D)
-                                    (:maildir "/address1@gmail/[Gmail].Trash"       :key ?T)
-                                    (:maildir "/address1@gmail/[Gmail].All Mail"    :key ?A)))
+    (setq mu4e-maildir-shortcuts  
+        '((:maildir "/address2@gmail/INBOX"               :key ?i)
+          (:maildir "/address2@gmail/[Gmail].Sent Mail"   :key ?s)
+          (:maildir "/address2@gmail/[Gmail].Drafts"      :key ?d)
+          (:maildir "/address2@gmail/[Gmail].Trash"       :key ?t)
+          (:maildir "/address2@gmail/[Gmail].All Mail"    :key ?a)
+          (:maildir "/address1@gmail/INBOX"               :key ?I)
+          (:maildir "/address1@gmail/[Gmail].Sent Mail"   :key ?S)
+          (:maildir "/address1@gmail/[Gmail].Drafts"      :key ?D)
+          (:maildir "/address1@gmail/[Gmail].Trash"       :key ?T)
+          (:maildir "/address1@gmail/[Gmail].All Mail"    :key ?A)))
+````
 
 And with that, you can try to fetch your email with `mu4e`. In doom that&rsquo;s a keystroke of `SPC o m b u` , which will land you in the &ldquo;Today&rdquo; box and fetch any fresh messages.
 
 Note that above, when we configure our contexts, we give them unique names. In Doom Emacs, you can switch contexts with the `;` key and then enter the first letter of the name of the context, which will then be switched.
 
-<a id="orgf4d710e"></a>
-
-# Wrapping Up
+### Wrapping Up
 
 Hopefully this post will save you a good bit of time and frustration that I ended up encountering myself. My biggest piece of advice here would be to follow the mailbox naming conventions laid out here, as naming them something else will cause those Mailbox names to be created inside Gmail, and also duplicate their contents within Gmail too. It took me **several** tries to get that right, wasting a lot of time and bandwidth in the meantime. Happy Hacking!

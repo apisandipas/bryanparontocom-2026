@@ -6,7 +6,7 @@ function getHighlighter() {
   if (!highlighterPromise) {
     highlighterPromise = createHighlighter({
       themes: ['everforest-light', 'everforest-dark'],
-      langs: ['typescript', 'javascript', 'tsx', 'jsx', 'bash', 'json', 'css', 'html', 'markdown'],
+      langs: ['typescript', 'javascript', 'tsx', 'jsx', 'bash', 'json', 'css', 'html', 'markdown', 'lisp', 'common-lisp', 'elisp'],
     })
   }
   return highlighterPromise
