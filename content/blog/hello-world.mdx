@@ -1,0 +1,62 @@
+---
+title: "Building a Modern Portfolio with TanStack Start"
+date: "2026-02-14"
+excerpt: "A deep dive into building a performant, type-safe portfolio and blog using TanStack Start, Tailwind CSS v4, and glassmorphic design."
+tags: ["TanStack", "React", "TypeScript", "Tailwind CSS"]
+---
+
+## Why TanStack Start?
+
+When I set out to rebuild my personal site, I wanted a framework that gave me full control over routing, data loading, and server-side rendering without the magic and abstraction layers that often come with meta-frameworks.
+
+**TanStack Start** checked all the boxes:
+
+- Type-safe routing with `@tanstack/router`
+- Server functions for data loading
+- Vite-powered dev experience
+- First-class SSR support
+
+## The Glassmorphic Design System
+
+Glassmorphism creates depth through translucent surfaces with backdrop blur. The key CSS properties:
+
+```css
+.glass {
+  backdrop-filter: blur(15px);
+  background: rgba(255, 255, 255, 0.15);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+}
+```
+
+Combined with Tailwind CSS v4's custom utilities, this becomes a reusable design token across the entire site.
+
+## Blog System Architecture
+
+Instead of reaching for a CMS, I went with a simple file-based approach:
+
+- MDX files in a `content/blog/` directory
+- `gray-matter` for frontmatter parsing
+- `shiki` for syntax highlighting
+- Server functions to load and render posts at request time
+
+```typescript
+export function getAllPosts(): BlogPost[] {
+  const files = fs.readdirSync(BLOG_DIR)
+    .filter(f => f.endsWith('.mdx'))
+
+  return files
+    .map(file => parsePost(file))
+    .sort((a, b) => new Date(b.date).getTime() - new Date(a.date).getTime())
+}
+```
+
+## What's Next
+
+This is just the beginning. Future plans include:
+
+- RSS feed generation
+- Full-text search
+- View count tracking
+- Comment system integration
+
+Stay tuned for more posts about the technical decisions behind this site.

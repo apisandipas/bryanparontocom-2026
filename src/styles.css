@@ -1,0 +1,305 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-mono: "Victor Mono", monospace;
+
+  /* Everforest Light */
+  --color-ef-bg: #fdf6e3;
+  --color-ef-bg-soft: #f3ead3;
+  --color-ef-bg-muted: #eae0c8;
+  --color-ef-fg: #5c6a72;
+  --color-ef-fg-strong: #3a464c;
+  --color-ef-green: #8da101;
+  --color-ef-red: #f85552;
+  --color-ef-orange: #f57d26;
+  --color-ef-yellow: #dfa000;
+  --color-ef-aqua: #35a77c;
+  --color-ef-blue: #3a94c5;
+  --color-ef-purple: #df69ba;
+
+  /* Everforest Dark */
+  --color-efd-bg: #2b3339;
+  --color-efd-bg-soft: #323d43;
+  --color-efd-bg-muted: #3d484d;
+  --color-efd-fg: #d3c6aa;
+  --color-efd-fg-strong: #e5dfc5;
+  --color-efd-green: #a7c080;
+  --color-efd-red: #e67e80;
+  --color-efd-orange: #e69875;
+  --color-efd-yellow: #dbbc7f;
+  --color-efd-aqua: #83c092;
+  --color-efd-blue: #7fbbb3;
+  --color-efd-purple: #d699b6;
+
+  --shadow-brutal: 4px 4px 0px;
+  --shadow-brutal-lg: 6px 6px 0px;
+  --border-brutal: 3px solid;
+}
+
+/* === NEOBRUTALIST UTILITIES === */
+
+@utility brutal-border {
+  border: 3px solid var(--color-ef-fg-strong);
+}
+
+@utility brutal-shadow {
+  box-shadow: 4px 4px 0px var(--color-ef-fg-strong);
+}
+
+@utility brutal-shadow-lg {
+  box-shadow: 6px 6px 0px var(--color-ef-fg-strong);
+}
+
+@utility brutal-shadow-green {
+  box-shadow: 4px 4px 0px var(--color-ef-green);
+}
+
+@utility brutal-shadow-orange {
+  box-shadow: 4px 4px 0px var(--color-ef-orange);
+}
+
+@utility brutal-shadow-aqua {
+  box-shadow: 4px 4px 0px var(--color-ef-aqua);
+}
+
+@utility brutal-shadow-purple {
+  box-shadow: 4px 4px 0px var(--color-ef-purple);
+}
+
+@utility brutal-shadow-blue {
+  box-shadow: 4px 4px 0px var(--color-ef-blue);
+}
+
+@utility brutal-card {
+  border: 3px solid var(--color-ef-fg-strong);
+  box-shadow: 4px 4px 0px var(--color-ef-fg-strong);
+  padding: 1.5rem;
+}
+
+@utility cursive {
+  font-style: italic;
+  font-family: "Victor Mono", monospace;
+}
+
+/* === BASE === */
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  font-family: "Victor Mono", monospace;
+  font-weight: 400;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  background: var(--color-ef-bg);
+  color: var(--color-ef-fg);
+  transition: background-color 200ms ease, color 200ms ease;
+}
+
+.dark body {
+  background: var(--color-efd-bg);
+  color: var(--color-efd-fg);
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: "Victor Mono", monospace;
+  font-weight: 700;
+}
+
+/* Subheadings get cursive italic */
+h2, h3, h4 {
+  font-style: italic;
+}
+
+/* Monospace all the way */
+code, pre {
+  font-family: "Victor Mono", monospace;
+}
+
+/* === PROSE (blog posts) === */
+
+.prose {
+  max-width: 65ch;
+  line-height: 1.8;
+  font-size: 1rem;
+}
+
+.prose h1 {
+  font-size: 2.25rem;
+  font-weight: 700;
+  font-style: normal;
+  margin-top: 0;
+  margin-bottom: 1rem;
+  color: var(--color-ef-fg-strong);
+}
+.dark .prose h1 { color: var(--color-efd-fg-strong); }
+
+.prose h2 {
+  font-size: 1.5rem;
+  font-weight: 600;
+  font-style: italic;
+  margin-top: 2.5rem;
+  margin-bottom: 0.75rem;
+  color: var(--color-ef-green);
+  border-bottom: 3px solid var(--color-ef-green);
+  padding-bottom: 0.25rem;
+  display: inline-block;
+}
+.dark .prose h2 {
+  color: var(--color-efd-green);
+  border-bottom-color: var(--color-efd-green);
+}
+
+.prose h3 {
+  font-size: 1.25rem;
+  font-weight: 600;
+  font-style: italic;
+  margin-top: 1.75rem;
+  margin-bottom: 0.5rem;
+  color: var(--color-ef-aqua);
+}
+.dark .prose h3 { color: var(--color-efd-aqua); }
+
+.prose p { margin-bottom: 1.25rem; }
+
+.prose a {
+  color: var(--color-ef-blue);
+  text-decoration: none;
+  border-bottom: 2px solid var(--color-ef-blue);
+  transition: all 200ms ease;
+}
+.prose a:hover {
+  background: var(--color-ef-blue);
+  color: var(--color-ef-bg);
+}
+.dark .prose a {
+  color: var(--color-efd-blue);
+  border-bottom-color: var(--color-efd-blue);
+}
+.dark .prose a:hover {
+  background: var(--color-efd-blue);
+  color: var(--color-efd-bg);
+}
+
+.prose strong { color: var(--color-ef-fg-strong); font-weight: 700; }
+.dark .prose strong { color: var(--color-efd-fg-strong); }
+
+.prose ul, .prose ol { padding-left: 1.5rem; margin-bottom: 1.25rem; }
+.prose li { margin-bottom: 0.5rem; }
+.prose li::marker { color: var(--color-ef-orange); }
+.dark .prose li::marker { color: var(--color-efd-orange); }
+
+.prose blockquote {
+  border-left: 4px solid var(--color-ef-yellow);
+  background: var(--color-ef-bg-soft);
+  padding: 1rem 1.25rem;
+  margin-left: 0;
+  margin-bottom: 1.25rem;
+  font-style: italic;
+}
+.dark .prose blockquote {
+  border-left-color: var(--color-efd-yellow);
+  background: var(--color-efd-bg-soft);
+}
+
+.prose code {
+  font-size: 0.9em;
+  padding: 0.15rem 0.4rem;
+  background: var(--color-ef-bg-soft);
+  border: 2px solid var(--color-ef-fg-strong);
+  font-weight: 500;
+}
+.dark .prose code {
+  background: var(--color-efd-bg-soft);
+  border-color: var(--color-efd-fg);
+}
+
+.prose pre {
+  border: 3px solid var(--color-ef-fg-strong);
+  box-shadow: 4px 4px 0px var(--color-ef-fg-strong);
+  padding: 1.25rem;
+  overflow-x: auto;
+  margin-bottom: 1.75rem;
+  font-size: 0.875rem;
+  background: var(--color-ef-bg-soft) !important;
+}
+.dark .prose pre {
+  border-color: var(--color-efd-fg);
+  box-shadow: 4px 4px 0px var(--color-efd-fg);
+  background: var(--color-efd-bg-soft) !important;
+}
+.prose pre code {
+  padding: 0;
+  background: transparent;
+  border: none;
+}
+
+.prose img { max-width: 100%; border: 3px solid var(--color-ef-fg-strong); box-shadow: 4px 4px 0px var(--color-ef-fg-strong); }
+.dark .prose img { border-color: var(--color-efd-fg); box-shadow: 4px 4px 0px var(--color-efd-fg); }
+
+.prose hr {
+  border: none;
+  border-top: 3px solid var(--color-ef-fg-strong);
+  margin: 2.5rem 0;
+}
+.dark .prose hr { border-top-color: var(--color-efd-fg); }
+
+/* === SHIKI DUAL THEME === */
+/* Swap shiki's --shiki-dark variables into active styles in dark mode */
+
+.dark .shiki,
+.dark .shiki span {
+  color: var(--shiki-dark) !important;
+  font-style: var(--shiki-dark-font-style) !important;
+  font-weight: var(--shiki-dark-font-weight) !important;
+  text-decoration: var(--shiki-dark-text-decoration) !important;
+}
+
+.dark .shiki span {
+  background-color: transparent !important;
+}
+
+.dark .shiki {
+  background-color: var(--color-efd-bg-soft) !important;
+}
+
+.shiki {
+  background-color: var(--color-ef-bg-soft) !important;
+}
+
+/* === FOCUS === */
+
+:focus-visible {
+  outline: 3px solid var(--color-ef-orange);
+  outline-offset: 2px;
+}
+
+.dark :focus-visible {
+  outline-color: var(--color-efd-orange);
+}
+
+/* === SELECTION === */
+
+::selection {
+  background: var(--color-ef-green);
+  color: var(--color-ef-bg);
+}
+
+.dark ::selection {
+  background: var(--color-efd-green);
+  color: var(--color-efd-bg);
+}
+
+/* === REDUCED MOTION === */
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
